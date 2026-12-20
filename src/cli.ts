@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs";
 import { decode, encode, types } from "./ieee16092/r2022/bridge.ts";
 
 const USAGE = `Usage:
-  types                             the names of the types, Module.Type
-  decode TYPE ENCODING HEX          hex to JER; ENCODING is uper or oer
-  encode TYPE ENCODING JSON|@FILE   JER to hex`;
+  types                        the names of the types, Module.Type
+  decode TYPE oer HEX|@FILE    OER in hex to JER
+  encode TYPE oer JSON|@FILE   JER to OER in hex`;
 
 // An argument, or the text of the file it names after an @
 function text(argument: string): string {

@@ -29,7 +29,28 @@ $ npm run --silent codec -- decode Ieee1609Dot2.Ieee1609Dot2Data oer 038010d7f26
 {"ok":true,"value":"{\"protocolVersion\":3,\"content\":{\"unsecuredData\":\"D7F26A6723EFA682DFCFB18ACFBE06CF\"}}","violations":[]}
 ```
 
-`types` lists the type names.  `encode TYPE ENCODING JSON` does the opposite of `decode`.
+`types` lists the type names.  `encode TYPE ENCODING JSON` does the opposite of `decode`.  The encoding is `oer`.
+
+In TypeScript, each module has its types in `index.ts`, and the codecs and checks of a type have its name:
+
+```ts
+import { Jer, Oer, checkConstraints } from "../asn1ts-runtime/src/index.ts";
+import * as Checks from "./src/ieee16092/r2022/Ieee1609Dot2/Checks.ts";
+import type { Ieee1609Dot2Data } from "./src/ieee16092/r2022/Ieee1609Dot2/index.ts";
+import * as JerCodec from "./src/ieee16092/r2022/Ieee1609Dot2/JerCodec.ts";
+import * as OerCodec from "./src/ieee16092/r2022/Ieee1609Dot2/OerCodec.ts";
+
+const data: Ieee1609Dot2Data = {
+  protocolVersion: 3,
+  content: { kind: "unsecuredData", value: Uint8Array.of(1, 2, 3, 4) },
+};
+console.log(Oer.encodeHex(OerCodec.Ieee1609Dot2Data, data));     // 03800401020304
+console.log(Jer.encode(JerCodec.Ieee1609Dot2Data, data));        // {"protocolVersion":3,"content":{"unsecuredData":"01020304"}}
+console.log(checkConstraints(Checks.Ieee1609Dot2Data, data));    // [], or a description of each violation
+console.log(Oer.decodeHex(OerCodec.Ieee1609Dot2Data, "03800401020304").content.kind);    // unsecuredData
+```
+
+## Build and test
 
 ```
 npm install --no-package-lock
@@ -39,6 +60,13 @@ npm run build
 ```
 
 `build` makes `dist`, with the runtime in it.  `npm pack` makes `dist` into a package.
+
+The tests need nothing from outside the project but the runtime:
+
+- `values.test.ts` reads and writes 861 values of 156 types in OER and JER, and checks their constraints.
+- `types.test.ts` uses the types and codecs as above, and `cli.test.ts` the command line.
+
+The values are made up, and most of what is in them is random.
 
 ## License
 
