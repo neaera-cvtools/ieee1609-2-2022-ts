@@ -1,4 +1,5 @@
-// The types and codecs themselves, without the bridge
+// Tests the generated TypeScript types and codecs directly, without bridge.ts.  It encodes unsecured and signed
+// data as OER and JER, decodes them again, and checks their constraints.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Jer, Oer, checkConstraints } from "../../asn1ts-runtime/src/index.ts";
@@ -7,13 +8,16 @@ import type { Ieee1609Dot2Data } from "../src/ieee16092/r2022/Ieee1609Dot2/index
 import * as JerCodec from "../src/ieee16092/r2022/Ieee1609Dot2/JerCodec.ts";
 import * as OerCodec from "../src/ieee16092/r2022/Ieee1609Dot2/OerCodec.ts";
 
+// `length` octets that count up from `first`, to stand in for a digest, a key or a signature
 const octets = (length: number, first: number) => Uint8Array.from({ length }, (_, i) => first + i);
 
+// Unsecured data that carries four octets
 const UNSECURED: Ieee1609Dot2Data = {
   protocolVersion: 3,
   content: { kind: "unsecuredData", value: Uint8Array.of(1, 2, 3, 4) },
 };
 
+// Signed data that carries UNSECURED, with a made-up signer digest and signature
 const SIGNED: Ieee1609Dot2Data = {
   protocolVersion: 3,
   content: {
