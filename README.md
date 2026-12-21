@@ -10,7 +10,7 @@ encrypted and unsecured data, and certificates.  The code was generated from the
 It handles two encodings:
 
 - **OER** (Octet Encoding Rules), the binary encoding that IEEE 1609.2 uses.
-- **JER** (JSON Encoding Rules), the same values as JSON.
+- **JER** (JSON Encoding Rules)
 
 ## What's in it
 
